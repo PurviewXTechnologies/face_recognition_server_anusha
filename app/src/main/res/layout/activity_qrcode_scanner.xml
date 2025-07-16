@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#000000"
+    android:gravity="center"
+    android:weightSum="1">
+
+
+<TextView
+android:id="@+id/login_prompt"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:text="Scan QR Code to Authenticate"
+android:textSize="18sp"
+android:textColor="#FFFFFF"
+    android:gravity="center"
+    android:layout_marginBottom="20dp"
+    android:layout_marginTop="50dp"/>
+
+    <!-- QR Scan Button -->
+<Button
+android:id="@+id/scan_qr_button"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:text="Scan QR Code"
+android:textSize="16sp"
+android:layout_gravity="center"
+android:layout_marginTop="20dp"
+android:backgroundTint="@color/purview_blue"
+    android:textColor="#FFFFFF"
+    android:onClick="initiateQRScanner"/>
+
+    <!-- Scanning Progress Bar -->
+<ProgressBar
+android:id="@+id/scanningProgressBar"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:visibility="gone"
+android:layout_gravity="center"
+android:layout_marginTop="20dp"/>
+
+
+<TextView
+android:id="@+id/status_message"
+android:layout_width="wrap_content"
+android:layout_height="wrap_content"
+android:text="Please scan your QR code"
+android:textSize="16sp"
+android:textColor="#1AFF00"
+    android:gravity="center"
+    android:visibility="gone"
+    android:layout_marginTop="20dp"/>
+    </LinearLayout>

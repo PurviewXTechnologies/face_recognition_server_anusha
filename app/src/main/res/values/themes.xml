@@ -1,0 +1,17 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.faceRecognition.Recognition" parent="Theme.AppCompat.Light.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <item name="colorOnPrimary">@color/blue</item>
+        <item name="colorPrimary">@color/blue</item>
+        <item name="colorPrimaryDark">@color/blue</item>
+
+        <!-- Status bar color. -->
+        <item name="android:statusBarColor">@color/blue</item>
+    </style>
+    <!--<style name="CustomActionBarTheme" parent="android:style/Theme.Holo">
+        <item name="android:windowActionBarOverlay">true</item>
+    </style>-->
+
+    <style name="Theme.SceneRecognition" parent="Base.Theme.faceRecognition.Recognition" />
+</resources>
