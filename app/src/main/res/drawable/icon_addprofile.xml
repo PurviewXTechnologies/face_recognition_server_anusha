@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Border layer -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@android:color/transparent"/>
+            <stroke android:width="2dp" android:color="@android:color/white"/>
+            <corners android:radius="4dp"/>
+        </shape>
+    </item>
+    <!-- Icon layer -->
+    <item android:left="5dp" android:top="5dp" android:right="5dp" android:bottom="5dp">
+        <vector xmlns:android="http://schemas.android.com/apk/res/android"
+        android:width="92dp"
+        android:height="92dp"
+        android:viewportWidth="92"
+        android:viewportHeight="92">
+
+        <path
+            android:fillColor="#fff"
+            android:pathData="M71.77,37.2c-0.84,0-1.53-0.68-1.53-1.53V5.85c0-0.84 0.68 -1.53,1.53-1.53s1.53 0.68 ,1.53,1.53v29.82c0,0.84-0.68,1.53-1.53,1.53Z" />
+        <path
+            android:fillColor="#fff"
+            android:pathData="M86.68,22.29h-29.82c-0.84,0-1.53-0.68-1.53-1.53s0.68-1.53,1.53-1.53h29.82c0.84,0,1.53 0.68 ,1.53,1.53s-0.68,1.53-1.53,1.53Z" />
+        <path
+            android:fillColor="#fff"
+            android:pathData="M37.1,61.4c-9.76,0-17.7-7.94-17.7-17.7,0-10.26,7.44-17.7,17.7-17.7s17.7,7.94,17.7,17.7-7.94,17.7-17.7,17.7ZM37.1,28.92c-8.71,0-14.79,6.08-14.79,14.79,0,8.15,6.63,14.79,14.79,14.79s14.79-6.63,14.79-14.79-6.63-14.79-14.79-14.79Z" />
+        <path
+            android:fillColor="#fff"
+            android:pathData="M5.81,86.68c-0.27-3.04 0.3 -6.53,1.69-10.38l0.15-0.42c2.15-6,6.14-17.17,29.77-17.17,16.71,0,26.78,6.09,29.95,18.1 0.83 ,3.12,1.19,6,1.07,8.57l-2.91-0.13c0.1-2.27-0.23-4.85-0.97-7.69-1.04-3.94-4.2-15.93-27.14-15.93-21.57,0-24.99,9.54-27.02,15.24l-0.15 0.43 c-1.24,3.44-1.75,6.52-1.53,9.14l-2.9 0.25 Z" />
+        <path
+            android:pathData="M 0 0 H 92 V 92 H 0 V 0 Z" />
+        </vector>
+    </item>
+</layer-list>
