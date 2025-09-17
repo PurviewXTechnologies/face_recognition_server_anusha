@@ -149,7 +149,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
     private ProcessCameraProvider cameraProvider;
     private boolean hasAnnouncedReady = false;
     private Runnable inactivityRunnable;
-    private static final long INACTIVITY_TIMEOUT = 30 * 1000; // 30 seconds
+    private static final long INACTIVITY_TIMEOUT = 1 * 60 * 1000; // 1 min
     private Handler inactivityHandler = new Handler(Looper.getMainLooper());
     private boolean isUserActive = false;
     private boolean isInactivityTimerActive = false;
@@ -1800,6 +1800,8 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
                             if (allowTTSAnnouncements) {
                                 speakText(speechText);
                             }
+                            // Reset inactivity timer when a recognized name is detected
+                            resetInactivityTimer();
                         }
                         mainHandler.post(() -> {
                             if (resultText != null) {
