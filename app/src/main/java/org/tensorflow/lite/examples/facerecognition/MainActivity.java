@@ -37,6 +37,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import android.util.Log;
 import android.util.Size;
 import android.view.KeyEvent;
@@ -117,7 +118,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
     private OkHttpClient httpClient;
     private String email;
     private String customerId;
-    private String backendUrl = "https://face-recognition-backend-762803516382.europe-west1.run.app/predict";
+    private String backendUrl = "https://face-recognition-backend-160001544359.europe-west1.run.app/predict";
     private boolean isProcessing = false;
     private Handler mainHandler;
     private TextToSpeech textToSpeech;
@@ -905,26 +906,51 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
             inactivityHandler.postDelayed(inactivityRunnable, remainingTime);
         }
     }
-
     private void handleInactivityTimeout() {
-        // Stop any ongoing speech
         if (textToSpeech != null && textToSpeech.isSpeaking()) {
             textToSpeech.stop();
         }
 
-        // Speak exit message
-        if (textToSpeech != null && isTTSReady) {
-            textToSpeech.speak(
-                    "Exiting app due to inactivity to save battery",
-                    TextToSpeech.QUEUE_FLUSH,
-                    null,
-                    "INACTIVITY_EXIT"
-            );
+        if (textToSpeech != null) {
+            // Speak both messages in sequence
+            textToSpeech.speak("Exiting app due to inactivity to save battery", TextToSpeech.QUEUE_FLUSH, null, "INACTIVITY_EXIT");
 
-            // Wait a moment for TTS to start, then exit
-            new Handler(Looper.getMainLooper()).postDelayed(() -> {
-                finishAndRemoveTask(); // closes the app completely
-            }, 2000); // 2 sec delay for TTS
+            textToSpeech.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                @Override
+                public void onStart(String utteranceId) {
+                    // No action needed
+                }
+
+                @Override
+                public void onDone(String utteranceId) {
+                    if (utteranceId.equals("INACTIVITY_EXIT")) {
+                        // Speak "Back to Seva" after inactivity message completes
+                        textToSpeech.speak("Back to Seva", TextToSpeech.QUEUE_ADD, null, "EXIT_MESSAGE");
+                        textToSpeech.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                            @Override
+                            public void onStart(String utteranceId) {}
+
+                            @Override
+                            public void onDone(String utteranceId) {
+                                if (utteranceId.equals("EXIT_MESSAGE")) {
+                                    runOnUiThread(() -> finishAndRemoveTask());
+                                }
+                            }
+
+                            @Override
+                            public void onError(String utteranceId) {
+                                runOnUiThread(() -> finishAndRemoveTask());
+                            }
+                        });
+                    }
+                }
+
+                @Override
+                public void onError(String utteranceId) {
+                    // On error, still try to finish
+                    runOnUiThread(() -> new Handler().postDelayed(() -> finishAndRemoveTask(), 300));
+                }
+            });
         } else {
             finishAndRemoveTask();
         }
