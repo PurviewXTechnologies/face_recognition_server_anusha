@@ -118,7 +118,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
     private OkHttpClient httpClient;
     private String email;
     private String customerId;
-    private String backendUrl = "https://router.sevavision.com/predict";
+    private String backendUrl = "https://face.sevavision.com/predict";
     private boolean isProcessing = false;
     private Handler mainHandler;
     private TextToSpeech textToSpeech;
