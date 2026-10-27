@@ -149,7 +149,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
         public void run() {
             Log.d(TAG, "⏰ autoReturnRunnable fired — closing app now");
             if (textToSpeech != null && !textToSpeech.isSpeaking()) {
-                textToSpeech.speak("Back to Seva", TextToSpeech.QUEUE_FLUSH, null, "AUTO_RETURN");
+                textToSpeech.speak("सेवा में वापस जा रहे हैं", TextToSpeech.QUEUE_FLUSH, null, "AUTO_RETURN");
             }
             finish();
         }
@@ -240,6 +240,13 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
         try {
             vuzixSpeechClient = new VuzixSpeechClient(this);
             vuzixSpeechClient.insertWakeWordPhrase("hello seva");
+        // Hindi feature-APK aliases. English phrases remain enabled.
+        try { vuzixSpeechClient.insertWakeWordPhrase("नमस्ते सेवा"); } catch (Exception e) { Log.w(TAG, "Hindi wake phrase unsupported", e); }
+        try { vuzixSpeechClient.insertKeycodePhrase("वापस जाओ", KeyEvent.KEYCODE_E); } catch (Exception e) { Log.w(TAG, "Hindi speech phrase unsupported", e); }
+        try { vuzixSpeechClient.insertKeycodePhrase("चेहरा जोड़ो", KeyEvent.KEYCODE_A); } catch (Exception e) { Log.w(TAG, "Hindi speech phrase unsupported", e); }
+        try { vuzixSpeechClient.insertKeycodePhrase("चेहरा हटाओ", KeyEvent.KEYCODE_B); } catch (Exception e) { Log.w(TAG, "Hindi speech phrase unsupported", e); }
+        try { vuzixSpeechClient.insertKeycodePhrase("हाँ", KeyEvent.KEYCODE_Y); } catch (Exception e) { Log.w(TAG, "Hindi speech phrase unsupported", e); }
+        try { vuzixSpeechClient.insertKeycodePhrase("नहीं", KeyEvent.KEYCODE_Z); } catch (Exception e) { Log.w(TAG, "Hindi speech phrase unsupported", e); }
             vuzixSpeechClient.insertKeycodePhrase("Go Back", KeyEvent.KEYCODE_E);
             vuzixSpeechClient.insertKeycodePhrase("Go Home", KeyEvent.KEYCODE_E);
             vuzixSpeechClient.insertKeycodePhrase("go Home", KeyEvent.KEYCODE_E);
@@ -484,12 +491,12 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
             if (action != null && batteryImage != null) {
                 if (action.equals(Intent.ACTION_POWER_CONNECTED)) {
                     if (textToSpeech != null && isTTSReady) {
-                        textToSpeech.speak("The device is charging", TextToSpeech.QUEUE_FLUSH, null, "CHARGING_STATUS");
+                        textToSpeech.speak("डिवाइस चार्ज हो रहा है", TextToSpeech.QUEUE_FLUSH, null, "CHARGING_STATUS");
                     }
                     batteryImage.setImageResource(getBatteryChargeResource());
                 } else if (action.equals(Intent.ACTION_POWER_DISCONNECTED)) {
                     if (textToSpeech != null && isTTSReady) {
-                        textToSpeech.speak("The charging has stopped", TextToSpeech.QUEUE_FLUSH, null, "CHARGING_STATUS");
+                        textToSpeech.speak("चार्जिंग बंद हो गई है", TextToSpeech.QUEUE_FLUSH, null, "CHARGING_STATUS");
                     }
                     batteryImage.setImageResource(getBatteryImageResource());
                 }
@@ -506,7 +513,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
         switch (keyCode) {
             case KeyEvent.KEYCODE_E:
                 Log.d(TAG, "Go Back command triggered");
-                speakText("Back to Seva");
+                speakText("सेवा में वापस जा रहे हैं");
                 finish();
                 return true;
             case KeyEvent.KEYCODE_L:
@@ -515,7 +522,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
                 return true;
             case KeyEvent.KEYCODE_H:
                 Log.d(TAG, "Go Home command triggered");
-                speakText("Back to Seva");
+                speakText("सेवा में वापस जा रहे हैं");
                 finish();
                 return true;
             case KeyEvent.KEYCODE_P:
@@ -541,7 +548,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
             case KeyEvent.KEYCODE_W:
                 Log.d(TAG, "Where am I command triggered");
                 if (textToSpeech != null && isTTSReady) {
-                    textToSpeech.speak("You are in the Face Recognition", TextToSpeech.QUEUE_FLUSH, null, "Face Recognition");
+                    textToSpeech.speak("आप चेहरा पहचानें फीचर में हैं", TextToSpeech.QUEUE_FLUSH, null, "Face Recognition");
                 }
                 return true;
             default:
@@ -635,11 +642,11 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
         currentLogoutDialog = new AlertDialog.Builder(this)
                 .setTitle("Confirm Logout")
                 .setMessage("Are you sure you want to logout?")
-                .setPositiveButton("Yes", null)
-                .setNegativeButton("No", null)
+                .setPositiveButton("हाँ", null)
+                .setNegativeButton("नहीं", null)
                 .setCancelable(true)
                 .setOnCancelListener(d -> {
-                    speakText("Logout cancelled");
+                    speakText("लॉग आउट रद्द किया गया");
                     currentLogoutDialog = null;
                 })
                 .create();
@@ -650,14 +657,14 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
 
             // Handle Yes button
             positiveButton.setOnClickListener(view -> {
-                speakText("Logging out, Scan QR to login again");
+                speakText("लॉग आउट किया जा रहा है। फिर लॉग इन करने के लिए क्यू आर स्कैन करें।");
                 performLogout();
                 currentLogoutDialog = null;
             });
 
             // Handle No button
             negativeButton.setOnClickListener(view -> {
-                speakText("Logout cancelled");
+                speakText("लॉग आउट रद्द किया गया");
                 currentLogoutDialog.dismiss();
                 currentLogoutDialog = null;
             });
@@ -665,27 +672,27 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
             // Add focus listeners for hover
             positiveButton.setOnFocusChangeListener((view, hasFocus) -> {
                 if (hasFocus) {
-                    speakText("Yes");
+                    speakText("हाँ");
                 }
             });
 
             negativeButton.setOnFocusChangeListener((view, hasFocus) -> {
                 if (hasFocus) {
-                    speakText("No");
+                    speakText("नहीं");
                 }
             });
 
             // Add touch listeners for hover-like behavior
             positiveButton.setOnTouchListener((view, event) -> {
                 if (event.getAction() == MotionEvent.ACTION_HOVER_ENTER) {
-                    speakText("Yes");
+                    speakText("हाँ");
                 }
                 return false;
             });
 
             negativeButton.setOnTouchListener((view, event) -> {
                 if (event.getAction() == MotionEvent.ACTION_HOVER_ENTER) {
-                    speakText("No");
+                    speakText("नहीं");
                 }
                 return false;
             });
@@ -695,15 +702,15 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
         currentLogoutDialog.setOnKeyListener((dialog, keyCode, event) -> {
             if (event.getAction() == KeyEvent.ACTION_DOWN) {
                 if (keyCode == KeyEvent.KEYCODE_Y) {
-                    speakText("Yes");
-                    speakText("Logging out, Scan QR to login again");
+                    speakText("हाँ");
+                    speakText("लॉग आउट किया जा रहा है। फिर लॉग इन करने के लिए क्यू आर स्कैन करें।");
                     performLogout();
                     currentLogoutDialog.dismiss();
                     currentLogoutDialog = null;
                     return true;
                 } else if (keyCode == KeyEvent.KEYCODE_Z) {
-                    speakText("No");
-                    speakText("Logout cancelled");
+                    speakText("नहीं");
+                    speakText("लॉग आउट रद्द किया गया");
                     currentLogoutDialog.dismiss();
                     currentLogoutDialog = null;
                     return true;
@@ -713,7 +720,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
         });
 
         currentLogoutDialog.show();
-        speakText("Are you sure you want to logout? Say Yes or No");
+        speakText("क्या आप लॉग आउट करना चाहते हैं? हाँ या नहीं बोलें।");
     }
 
     private int getBatteryChargeResource() {
@@ -825,7 +832,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
                     if (textToSpeech.isSpeaking()) {
                         textToSpeech.stop();
                     }
-                    textToSpeech.speak("It's " + currentTime, TextToSpeech.QUEUE_FLUSH, null, null);
+                    textToSpeech.speak("अभी समय " + currentTime, TextToSpeech.QUEUE_FLUSH, null, null);
                 }
             });
         }).start();
@@ -838,15 +845,15 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
                 ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
                 final String message;
                 if (wifiManager == null) {
-                    message = "WiFi service not available";
+                    message = "वाई फ़ाई उपलब्ध नहीं है";
                 } else if (!wifiManager.isWifiEnabled()) {
-                    message = "WiFi is turned off";
+                    message = "वाई फ़ाई बंद है";
                 } else {
                     NetworkInfo networkInfo = cm.getNetworkInfo(ConnectivityManager.TYPE_WIFI);
                     if (networkInfo != null && networkInfo.isConnected()) {
-                        message = "WiFi is connected to a network";
+                        message = "वाई फ़ाई नेटवर्क से जुड़ा है";
                     } else {
-                        message = "WiFi is on but no network connection";
+                        message = "वाई फ़ाई चालू है लेकिन नेटवर्क से नहीं जुड़ा है";
                     }
                 }
                 runOnUiThread(() -> {
@@ -863,11 +870,11 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
                     }
                 });
             } catch (Exception e) {
-                Log.e(TAG, "Error getting WiFi status", e);
+                Log.e(TAG, "वाई फ़ाई की स्थिति पता नहीं चल सकी", e);
                 runOnUiThread(() -> {
                     try {
                         if (textToSpeech != null && isTTSReady) {
-                            textToSpeech.speak("Error getting WiFi status", TextToSpeech.QUEUE_FLUSH, null, "WIFI_ERROR");
+                            textToSpeech.speak("वाई फ़ाई की स्थिति पता नहीं चल सकी", TextToSpeech.QUEUE_FLUSH, null, "WIFI_ERROR");
                         }
                     } catch (Exception ex) {
                         Log.e(TAG, "Error speaking WiFi error", ex);
@@ -883,22 +890,22 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
                 BluetoothManager bluetoothManager = (BluetoothManager) getSystemService(Context.BLUETOOTH_SERVICE);
                 final String message;
                 if (bluetoothManager == null) {
-                    message = "Bluetooth is not supported on this device";
+                    message = "इस डिवाइस में ब्लूटूथ उपलब्ध नहीं है";
                 } else {
                     BluetoothAdapter bluetoothAdapter = bluetoothManager.getAdapter();
                     if (bluetoothAdapter == null) {
-                        message = "Bluetooth is not supported on this device";
+                        message = "इस डिवाइस में ब्लूटूथ उपलब्ध नहीं है";
                     } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                         if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
                             ActivityCompat.requestPermissions(MainActivity.this, REQUIRED_BLUETOOTH_PERMISSIONS, REQUEST_CODE_PERMISSIONS);
-                            message = "Bluetooth permission not granted";
+                            message = "ब्लूटूथ की अनुमति नहीं मिली";
                         } else {
                             message = getBluetoothStatusMessage(bluetoothAdapter);
                         }
                     } else {
                         if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.BLUETOOTH) != PackageManager.PERMISSION_GRANTED) {
                             ActivityCompat.requestPermissions(MainActivity.this, REQUIRED_PERMISSIONS, REQUEST_CODE_PERMISSIONS);
-                            message = "Bluetooth permission not granted";
+                            message = "ब्लूटूथ की अनुमति नहीं मिली";
                         } else {
                             message = getBluetoothStatusMessage(bluetoothAdapter);
                         }
@@ -918,11 +925,11 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
                     }
                 });
             } catch (Exception e) {
-                Log.e(TAG, "Error getting Bluetooth status", e);
+                Log.e(TAG, "ब्लूटूथ की स्थिति पता नहीं चल सकी", e);
                 runOnUiThread(() -> {
                     try {
                         if (textToSpeech != null && isTTSReady) {
-                            textToSpeech.speak("Error getting Bluetooth status", TextToSpeech.QUEUE_FLUSH, null, "BLUETOOTH_ERROR");
+                            textToSpeech.speak("ब्लूटूथ की स्थिति पता नहीं चल सकी", TextToSpeech.QUEUE_FLUSH, null, "BLUETOOTH_ERROR");
                         }
                     } catch (Exception ex) {
                         Log.e(TAG, "Error speaking Bluetooth error", ex);
@@ -936,7 +943,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
                     ContextCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
-                return "Bluetooth permission not granted";
+                return "ब्लूटूथ की अनुमति नहीं मिली";
             }
             if (bluetoothAdapter.isEnabled()) {
                 try {
@@ -951,7 +958,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
                     return "Bluetooth is turned on";
                 }
             } else {
-                return "Bluetooth is turned off";
+                return "ब्लूटूथ बंद है";
             }
         } catch (Exception e) {
             Log.e(TAG, "Error checking Bluetooth adapter status", e);
@@ -968,12 +975,12 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
                     if (batteryManager != null) {
                         int batteryLevel = batteryManager.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY);
                         if (batteryLevel >= 0) {
-                            message = "Battery level is " + batteryLevel + " percent";
+                            message = "बैटरी " + batteryLevel + " प्रतिशत है";
                         } else {
-                            message = "Battery level unknown";
+                            message = "बैटरी का स्तर पता नहीं चल सका";
                         }
                     } else {
-                        message = "Battery service not available";
+                        message = "बैटरी सेवा उपलब्ध नहीं है";
                     }
                 } else {
                     IntentFilter ifilter = new IntentFilter(Intent.ACTION_BATTERY_CHANGED);
@@ -983,12 +990,12 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
                         int scale = batteryStatusIntent.getIntExtra(BatteryManager.EXTRA_SCALE, -1);
                         if (level >= 0 && scale > 0) {
                             int batteryPct = (int) ((level / (float) scale) * 100);
-                            message = "Battery level is " + batteryPct + " percent";
+                            message = "बैटरी " + batteryPct + " प्रतिशत है";
                         } else {
-                            message = "Battery level unknown";
+                            message = "बैटरी का स्तर पता नहीं चल सका";
                         }
                     } else {
-                        message = "Cannot get battery status";
+                        message = "बैटरी की स्थिति जाँची नहीं जा सकी";
                     }
                 }
                 runOnUiThread(() -> {
@@ -1005,11 +1012,11 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
                     }
                 });
             } catch (Exception e) {
-                Log.e(TAG, "Error getting battery status", e);
+                Log.e(TAG, "बैटरी की स्थिति पता नहीं चल सकी", e);
                 runOnUiThread(() -> {
                     try {
                         if (textToSpeech != null && isTTSReady) {
-                            textToSpeech.speak("Error getting battery status", TextToSpeech.QUEUE_FLUSH, null, "BATTERY_ERROR");
+                            textToSpeech.speak("बैटरी की स्थिति पता नहीं चल सकी", TextToSpeech.QUEUE_FLUSH, null, "BATTERY_ERROR");
                         }
                     } catch (Exception ex) {
                         Log.e(TAG, "Error speaking battery error", ex);
@@ -1040,7 +1047,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
 
         // Restart login activity after delay
         new Handler().postDelayed(() -> {
-            Toast.makeText(getApplicationContext(), "Logged out successfully", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getApplicationContext(), "सफलतापूर्वक लॉग आउट किया गया", Toast.LENGTH_SHORT).show();
 
             // Launch QRCodeScannerActivity (login screen)
             Intent intent = new Intent(getApplicationContext(), org.tensorflow.lite.examples.facerecognition.tracking.QRCodeScannerActivity.class);
@@ -1058,8 +1065,8 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
         if (!isQrScanned || !isLoggedIn) {
             // Not authenticated, go to QR scanner
             Log.w(TAG, "User not authenticated. Redirecting to QR scanner.");
-            Toast.makeText(this, "Please scan QR code to authenticate", Toast.LENGTH_LONG).show();
-            speakText("Scan QR to login");
+            Toast.makeText(this, "पहचान सत्यापन के लिए क्यू आर कोड स्कैन करें", Toast.LENGTH_LONG).show();
+            speakText("लॉग इन के लिए क्यू आर स्कैन करें");
             new Handler(Looper.getMainLooper()).postDelayed(() -> {
                 Intent intent = new Intent(this, org.tensorflow.lite.examples.facerecognition.tracking.QRCodeScannerActivity.class);
                 startActivity(intent);
@@ -1078,8 +1085,8 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
 
         if (email == null || customerId == null) {
             Log.e(TAG, "Authentication data incomplete");
-            Toast.makeText(this, "Auth data incomplete. Please scan QR again.", Toast.LENGTH_LONG).show();
-            speakText("Auth error. Scan QR again");
+            Toast.makeText(this, "सत्यापन की जानकारी अधूरी है। क्यू आर कोड दोबारा स्कैन करें।", Toast.LENGTH_LONG).show();
+            speakText("सत्यापन में त्रुटि है। क्यू आर फिर स्कैन करें");
             new Handler(Looper.getMainLooper()).postDelayed(() -> {
                 SharedPreferences.Editor editor = prefs.edit();
                 editor.clear();
@@ -1124,7 +1131,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
                     result = textToSpeech.setLanguage(Locale.getDefault());
                     if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
                         Log.e(TAG, "No supported TTS language found");
-                        Toast.makeText(this, "Text-to-Speech language not supported", Toast.LENGTH_LONG).show();
+                        Toast.makeText(this, "हिन्दी आवाज़ उपलब्ध नहीं है", Toast.LENGTH_LONG).show();
                         return;
                     }
                 }
@@ -1150,7 +1157,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
     }
 
     private int trySetLanguage() {
-        Locale[] locales = {Locale.US, Locale.UK, Locale.ENGLISH, new Locale("en", "IN"), Locale.getDefault()};
+        Locale[] locales = {new Locale("hi", "IN"), Locale.getDefault(), Locale.US};
         for (Locale locale : locales) {
             int result = textToSpeech.setLanguage(locale);
             if (result != TextToSpeech.LANG_MISSING_DATA && result != TextToSpeech.LANG_NOT_SUPPORTED) {
@@ -1198,7 +1205,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
                 ", alreadyAnnounced: " + hasAnnouncedReady);
         // only once per “session”
         if (allowTTSAnnouncements && isCameraReady && isTTSReady && !hasAnnouncedReady) {
-            speakText("App is ready");
+            speakText("ऐप तैयार है");
             hasAnnouncedReady = true;
             Log.d(TAG, "App ready announced");
         }
@@ -1356,7 +1363,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
                         resultText.setText(errorMsg);
                     }
                     if (allowTTSAnnouncements) {
-                        speakText("Processing error occurred");
+                        speakText("विश्लेषण में त्रुटि हुई");
                     }
                     isProcessing = false;
                 });
@@ -1428,7 +1435,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
                             resultText.setText(errorMsg);
                         }
                         if (allowTTSAnnouncements) {
-                            speakText("Network connection failed");
+                            speakText("नेटवर्क से संपर्क नहीं हो पा रहा");
                         }
                         // Optionally provide a retry mechanismF
                     });
@@ -1451,7 +1458,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
                         }
                         mainHandler.post(() -> {
                             if (resultText != null) {
-                                resultText.setText(" " + "\n" + (displayText.isEmpty() ? "No recognized faces" : displayText));
+                                resultText.setText(" " + "\n" + (displayText.isEmpty() ? "कोई पहचाना गया चेहरा नहीं मिला" : displayText));
                             }
                             scheduleNextProcessing();
                         });
@@ -1461,10 +1468,10 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
                         mainHandler.post(() -> {
                             String errorMsg = "Recognition failed: HTTP " + response.code();
                             if (resultText != null) {
-                                resultText.setText("User: " + email.split("@")[0] + "\n" + errorMsg);
+                                resultText.setText("उपयोगकर्ता: " + email.split("@")[0] + "\n" + errorMsg);
                             }
                             if (allowTTSAnnouncements) {
-                                speakText("Face recognition failed");
+                                speakText("चेहरे की पहचान नहीं हो सकी");
                             }
                             scheduleNextProcessing();
                         });
@@ -1477,10 +1484,10 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
             mainHandler.post(() -> {
                 String errorMsg = "Backend error: " + e.getMessage();
                 if (resultText != null) {
-                    resultText.setText("User: " + email.split("@")[0] + "\n" + errorMsg);
+                    resultText.setText("उपयोगकर्ता: " + email.split("@")[0] + "\n" + errorMsg);
                 }
                 if (allowTTSAnnouncements) {
-                    speakText("Backend connection error");
+                    speakText("सर्वर से संपर्क नहीं हो सका");
                 }
                 scheduleNextProcessing();
             });
@@ -1563,13 +1570,13 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
     public synchronized void onBackPressed() {
         if (currentLogoutDialog != null && currentLogoutDialog.isShowing()) {
             currentLogoutDialog.dismiss();
-            speakText("Logout cancelled");
+            speakText("लॉग आउट रद्द किया गया");
             currentLogoutDialog = null;
             return;
         }
         super.onBackPressed();
         if (!suppressExitTTS) {
-            speakText("Back to Seva");
+            speakText("सेवा में वापस जा रहे हैं");
         }
     }
 
