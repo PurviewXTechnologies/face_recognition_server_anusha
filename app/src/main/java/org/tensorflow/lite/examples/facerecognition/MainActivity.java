@@ -1116,7 +1116,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
             Log.d(TAG, "TTS initialization started...");
         } catch (Exception e) {
             Log.e(TAG, "Error initializing TTS", e);
-            Toast.makeText(this, "TTS initialization error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "आवाज़ शुरू होने में त्रुटि: " + e.getMessage(), Toast.LENGTH_LONG).show();
         }
     }
 
@@ -1146,7 +1146,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
 
             } catch (Exception e) {
                 Log.e(TAG, "Error configuring TTS", e);
-                Toast.makeText(this, "TTS configuration error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "आवाज़ की सेटिंग में त्रुटि: " + e.getMessage(), Toast.LENGTH_LONG).show();
             }
         } else {
             String errorMsg = getTTSErrorMessage(status);
@@ -1559,7 +1559,7 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
                     }
                 }, 100);
             } else {
-                Toast.makeText(this, "Required permissions denied", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "ज़रूरी अनुमतियाँ नहीं दी गईं", Toast.LENGTH_SHORT).show();
                 finish();
             }
         }
