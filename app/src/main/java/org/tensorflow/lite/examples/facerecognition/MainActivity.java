@@ -1534,7 +1534,18 @@ public class MainActivity extends AppCompatActivity implements ImageAnalysis.Ana
                 String name = face.getString("name");
                 if (!name.equals("Unknown")) {
                     String position = face.getString("position");
-                    recognizedFaces.add(name + " on your " + position);
+                    // Speak a Hindi sentence while preserving the recognized person's name.
+                    String side;
+                    if ("left".equalsIgnoreCase(position)) {
+                        side = "बाईं ओर";
+                    } else if ("right".equalsIgnoreCase(position)) {
+                        side = "दाईं ओर";
+                    } else if ("center".equalsIgnoreCase(position) || "middle".equalsIgnoreCase(position)) {
+                        side = "सामने";
+                    } else {
+                        side = "आसपास";
+                    }
+                    recognizedFaces.add(name + " आपके " + side + " दिखाई दे रहे हैं");
                 }
             }
             if (!recognizedFaces.isEmpty()) {
