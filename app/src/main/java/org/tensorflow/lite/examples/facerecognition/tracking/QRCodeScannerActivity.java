@@ -120,7 +120,7 @@ public class QRCodeScannerActivity extends AppCompatActivity implements TextToSp
 
         // If TTS is already ready, speak immediately
         if (isTTSReady) {
-            speakText("Scan QR to login");
+            speakText("लॉग इन के लिए क्यू आर कोड स्कैन करें");
             shouldSpeakPrompt = false;
         }
     }
@@ -147,7 +147,7 @@ public class QRCodeScannerActivity extends AppCompatActivity implements TextToSp
     private void startQRScanner() {
         IntentIntegrator integrator = new IntentIntegrator(this);
         integrator.setOrientationLocked(false);
-        integrator.setPrompt("Scan QR Code to Login\nAlign QR code within the frame");
+        integrator.setPrompt("लॉग इन के लिए क्यू आर कोड स्कैन करें\nकोड को फ़्रेम में रखें");
         integrator.setBeepEnabled(true);
         integrator.setCaptureActivity(com.journeyapps.barcodescanner.CaptureActivity.class);
         integrator.initiateScan();
@@ -158,7 +158,7 @@ public class QRCodeScannerActivity extends AppCompatActivity implements TextToSp
         IntentResult result = IntentIntegrator.parseActivityResult(requestCode, resultCode, data);
         if (result != null) {
             if (result.getContents() == null) {
-                Toast.makeText(this, "Scan cancelled", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "स्कैन रद्द कर दिया गया", Toast.LENGTH_SHORT).show();
                 showScannerInterface();
             } else {
                 validateQrCode(result.getContents());
@@ -172,12 +172,12 @@ public class QRCodeScannerActivity extends AppCompatActivity implements TextToSp
         showLoadingState("Validating QR code...");
         QRData parsed = QRData.parse(qrData);
         if (parsed != null && parsed.isValid()) {
-            showLoadingState("Authentication successful!");
-            speakText("Login success");
+            showLoadingState("सत्यापन सफल हुआ!");
+            speakText("लॉग इन सफल हुआ");
             saveUserSession(parsed.email, parsed.customerId);
             new Handler().postDelayed(this::navigateToMainActivity, 1500);
         } else {
-            Toast.makeText(this, "Invalid QR code", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "अमान्य क्यू आर कोड", Toast.LENGTH_LONG).show();
             showScannerInterface();
         }
     }
@@ -216,7 +216,7 @@ public class QRCodeScannerActivity extends AppCompatActivity implements TextToSp
                 scanQrButton.setEnabled(true);
 
                 if (shouldSpeakPrompt) {
-                    speakText("Scan QR to login");
+                    speakText("लॉग इन के लिए क्यू आर कोड स्कैन करें");
                     shouldSpeakPrompt = false;
                 }
             }
@@ -251,7 +251,7 @@ public class QRCodeScannerActivity extends AppCompatActivity implements TextToSp
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 startQRScanner();
             } else {
-                Toast.makeText(this, "Camera permission required for QR scanning", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, "क्यू आर स्कैन करने के लिए कैमरे की अनुमति दें", Toast.LENGTH_LONG).show();
             }
         }
     }
